@@ -86,8 +86,7 @@ function buildMsg(who, text) {
   const cursor = el("span", "cursor", "▌");
   bubble.append(span, cursor);
   row.append(bubble);
-  $("#chat").append(row);
-  return { span, cursor };
+  return { row, span, cursor };
 }
 
 async function typeText(span, text, cursor) {
@@ -101,26 +100,18 @@ async function typeText(span, text, cursor) {
   scrollBottom();
 }
 
-function sanitizeChat() {
-  $("#chat").querySelectorAll("div").forEach((d) => {
-    if (!d.classList.length && d.textContent.trim() === "undefined") d.remove();
-  });
-}
-
 async function playMessages(msgs) {
   const chat = $("#chat");
   for (const { who, text } of msgs) {
     if (skipType) { chat.append(buildMsgStatic(who, text)); continue; }
     const node = buildMsg(who, text);
     chat.append(node.row);
-    sanitizeChat();
     scrollBottom();
     await sleep(220);
     await typeText(node.span, text, node.cursor);
     await sleep(150);
   }
   scrollBottom();
-  sanitizeChat();
 }
 
 function buildMsgStatic(who, text) {
@@ -250,8 +241,6 @@ function onChoice(choiceId, btnEl) {
     $("#chat").append(buildMsgStatic(outcome.result.who, outcome.result.text));
   }
   showDeltas(outcome.deltas);
-  sanitizeChat();
-  sanitizeChat();
   renderTop(st, new Set(Object.keys(outcome.deltas)), lastStats);
   lastStats = { ...st.stats };
   scrollBottom();

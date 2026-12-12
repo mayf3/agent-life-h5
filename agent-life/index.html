@@ -183,6 +183,11 @@ button.plain:hover{color:var(--accent);border-color:var(--accent)}
 #mascot .face.jelly{animation:jelly .46s cubic-bezier(.34,1.56,.64,1)}
 @keyframes jelly{0%{transform:scale(1.25,.8)}45%{transform:scale(.9,1.15)}100%{transform:scale(1,1)}}
 #mascot .name{font-size:12px;font-weight:600;color:var(--subtle);margin-top:7px}
+/* 窄屏让小D排在操作区后面，避免挡住消息和继续按钮。 */
+@media (max-width:600px){
+  #app:has(#chat){padding-bottom:18px}
+  #mascot{position:relative;inset:auto;margin:0 20px 18px auto}
+}
 @media (min-width:1440px){
   #mascot{right:26px;top:110px;bottom:auto;width:250px}
   #mascot .bubble2{font-size:14px;padding:13px 15px}

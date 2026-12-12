@@ -85,8 +85,7 @@ function buildMsg(who, text) {
   const cursor = el("span", "cursor", "▌");
   bubble.append(span, cursor);
   row.append(bubble);
-  $("#chat").append(row);
-  return { span, cursor };
+  return { row, span, cursor };
 }
 
 async function typeText(span, text, cursor) {
